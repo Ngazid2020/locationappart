@@ -36,7 +36,7 @@ class BookingsTable
                     ->sortable(),
 
                 TextColumn::make('guests')
-                    ->label('Voyageurs')
+                    ->label('Personnes')
                     ->sortable(),
 
                 TextColumn::make('total_price')

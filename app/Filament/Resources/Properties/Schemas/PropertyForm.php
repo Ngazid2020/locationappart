@@ -67,7 +67,7 @@ class PropertyForm
                 Section::make('Capacité et pièces')
                     ->schema([
                         TextInput::make('max_guests')
-                            ->label('Nombre maximum de voyageurs')
+                            ->label('Nombre maximum de personnes')
                             ->numeric()
                             ->minValue(1)
                             ->maxValue(20)

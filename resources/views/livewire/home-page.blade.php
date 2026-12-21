@@ -38,7 +38,7 @@
                     </div>
 
                     <div>
-                        <label for="guests" class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Voyageurs</label>
+                        <label for="guests" class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Personnes/Tenants</label>
                         <select id="guests" wire:model.live="guests" 
                                 class="w-full rounded-lg border-gray-200 bg-gray-50 shadow-sm focus:border-primary-500 focus:ring-primary-500 transition duration-150 py-3">
                             @for ($i = 1; $i <= $property->max_guests; $i++)
@@ -118,7 +118,7 @@
                     <div class="grid grid-cols-3 gap-6 mb-8">
                         <div class="text-center p-4 bg-white rounded-xl shadow-sm">
                             <p class="font-serif text-3xl font-bold text-primary-900">{{ $property->max_guests }}</p>
-                            <p class="text-sm text-gray-600 mt-1">Voyageurs</p>
+                            <p class="text-sm text-gray-600 mt-1">Personnes/Tenants</p>
                         </div>
                         <div class="text-center p-4 bg-white rounded-xl shadow-sm">
                             <p class="font-serif text-3xl font-bold text-primary-900">{{ $property->bedrooms }}</p>
@@ -190,49 +190,7 @@
     {{-- ============================================
          SECTION TÉMOIGNAGES
     ============================================= --}}
-    <section class="py-24 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <p class="text-accent-500 uppercase tracking-[0.2em] text-sm mb-3">Témoignages</p>
-                <h2 class="font-serif text-4xl md:text-5xl font-bold text-primary-900">Ce que disent nos hôtes</h2>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                @php
-                    $testimonials = [
-                        ['name' => 'Marie L.', 'role' => 'Famille de 4', 'text' => 'Un séjour absolument magique. La villa est encore plus belle en réalité. La piscine chauffée a fait le bonheur des enfants.'],
-                        ['name' => 'Thomas R.', 'role' => 'Couple', 'text' => 'Cadre idyllique, service impeccable. Nous avons passé une semaine inoubliable. Nous reviendrons sans hésiter.'],
-                        ['name' => 'Sophie & Marc', 'role' => 'Groupe d\'amis', 'text' => 'Parfait pour un séjour entre amis. La cuisine est parfaitement équipée et l\'extérieur est un vrai paradis.'],
-                    ];
-                @endphp
-
-                @foreach ($testimonials as $testimonial)
-                <div class="bg-primary-50 p-8 rounded-2xl relative">
-                    <svg class="w-10 h-10 text-accent-500/30 absolute top-6 right-6" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
-                    </svg>
-                    <div class="flex items-center gap-1 mb-4">
-                        @for ($i = 0; $i < 5; $i++)
-                        <svg class="w-5 h-5 text-accent-500" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-                        </svg>
-                        @endfor
-                    </div>
-                    <p class="text-gray-700 leading-relaxed mb-6 italic">"{{ $testimonial['text'] }}"</p>
-                    <div class="flex items-center gap-3">
-                        <div class="w-12 h-12 rounded-full bg-primary-700 flex items-center justify-center text-white font-bold">
-                            {{ substr($testimonial['name'], 0, 1) }}
-                        </div>
-                        <div>
-                            <p class="font-semibold text-primary-900">{{ $testimonial['name'] }}</p>
-                            <p class="text-sm text-gray-500">{{ $testimonial['role'] }}</p>
-                        </div>
-                    </div>
-                </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
+    
 
     {{-- ============================================
          SECTION LOCALISATION

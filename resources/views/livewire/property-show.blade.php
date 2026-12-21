@@ -3,7 +3,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-24">
         <div class="bg-green-50 border-l-4 border-green-500 text-green-900 p-4 rounded-r-lg shadow-sm">
             <p class="font-medium">Demande envoyée pour {{ session('booking_request.property') }}</p>
-            <p class="text-sm mt-1">Du {{ session('booking_request.checkIn') }} au {{ session('booking_request.checkOut') }} — {{ session('booking_request.guests') }} voyageurs</p>
+            <p class="text-sm mt-1">Du {{ session('booking_request.checkIn') }} au {{ session('booking_request.checkOut') }} — {{ session('booking_request.guests') }} Personnes</p>
         </div>
     </div>
     @endif
@@ -49,7 +49,7 @@
                         <svg class="w-6 h-6 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
                         </svg>
-                        <span class="font-medium">{{ $property->max_guests }} voyageurs</span>
+                        <span class="font-medium">{{ $property->max_guests }} Personnes</span>
                     </div>
                     <div class="flex items-center gap-2">
                         <svg class="w-6 h-6 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -130,10 +130,10 @@
                         </div>
 
                         <div class="border border-gray-300 rounded-lg p-3">
-                            <label class="block text-xs font-semibold text-gray-700 mb-1">Voyageurs</label>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Personnes</label>
                             <select wire:model.live="guests" class="w-full text-sm bg-transparent focus:outline-none">
                                 @for ($i = 1; $i <= $property->max_guests; $i++)
-                                    <option value="{{ $i }}">{{ $i }} voyageur{{ $i > 1 ? 's' : '' }}</option>
+                                    <option value="{{ $i }}">{{ $i }} personne{{ $i > 1 ? 's' : '' }}</option>
                                     @endfor
                             </select>
                         </div>
