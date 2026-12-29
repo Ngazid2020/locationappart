@@ -36,6 +36,7 @@ class OwnerContact
             'city' => null,
             'country' => null,
             'availability_hours' => null,
+            'availability_hours_en' => null,
             'show_on_contact_page' => true,
         ];
     }
@@ -62,6 +63,10 @@ class OwnerContact
 
     public function availabilityHours(): ?string
     {
+        if (app()->getLocale() === 'en' && filled($this->data['availability_hours_en'] ?? null)) {
+            return $this->data['availability_hours_en'];
+        }
+
         return $this->data['availability_hours'];
     }
 

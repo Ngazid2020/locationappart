@@ -2,12 +2,15 @@
 
 namespace App\Livewire;
 
+use App\Livewire\Concerns\HasStayValidationMessages;
 use App\Models\Property;
 use Carbon\Carbon;
 use Livewire\Component;
 
 class PropertyShow extends Component
 {
+    use HasStayValidationMessages;
+
     public ?Property $property = null;
 
     public string $checkIn = '';
@@ -78,7 +81,7 @@ class PropertyShow extends Component
 
             // Vérification de la disponibilité
             $this->isAvailable = $this->property->isAvailable($this->checkIn, $this->checkOut);
-            $this->availabilityMessage = $this->isAvailable ? '' : 'Désolé, cette période n\'est plus disponible.';
+            $this->availabilityMessage = $this->isAvailable ? '' : __('Désolé, cette période n\'est plus disponible.');
 
         } catch (\Exception $e) {
             $this->totalPrice = 0;
@@ -95,7 +98,7 @@ class PropertyShow extends Component
         ]);
 
         if (! $this->property->isAvailable($this->checkIn, $this->checkOut)) {
-            $this->addError('checkIn', 'Cette période n\'est malheureusement plus disponible.');
+            $this->addError('checkIn', __('Cette période n\'est malheureusement plus disponible.'));
 
             return;
         }
@@ -111,7 +114,7 @@ class PropertyShow extends Component
         ]);
 
         session()->flash('booking_request', [
-            'property' => $this->property->name,
+            'property' => $this->property->localized('name'),
             'checkIn' => $this->checkIn,
             'checkOut' => $this->checkOut,
             'guests' => $this->guests,
@@ -123,20 +126,22 @@ class PropertyShow extends Component
     public function render()
     {
         return view('livewire.property-show')->layout('components.layouts.app', [
-            'title' => $this->property->name.($this->property->city ? ' à '.$this->property->city : ''),
+            'title' => $this->property->city
+                ? __(':name à :city', ['name' => $this->property->localized('name'), 'city' => $this->property->city])
+                : $this->property->localized('name'),
             'description' => $this->property->seoDescription(),
             'image' => $this->property->main_image_url,
             // Sans les paramètres de dates : une seule URL indexée par logement.
-            'canonical' => route('property.show', $this->property->slug),
+            'canonical' => localized_route('property.show', $this->property->slug),
             'schema' => [
                 $this->property->toStructuredData(),
                 [
                     '@context' => 'https://schema.org',
                     '@type' => 'BreadcrumbList',
                     'itemListElement' => [
-                        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Accueil', 'item' => url('/')],
-                        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Nos logements', 'item' => route('properties.index')],
-                        ['@type' => 'ListItem', 'position' => 3, 'name' => $this->property->name],
+                        ['@type' => 'ListItem', 'position' => 1, 'name' => __('Accueil'), 'item' => localized_route('home')],
+                        ['@type' => 'ListItem', 'position' => 2, 'name' => __('Nos logements'), 'item' => localized_route('properties.index')],
+                        ['@type' => 'ListItem', 'position' => 3, 'name' => $this->property->localized('name')],
                     ],
                 ],
             ],

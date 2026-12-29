@@ -7,7 +7,7 @@
 ## Capacité
 
 - Disponibilité prévue : _à compléter au planning (ex. 4 soirées)_
-- Engagement : **36 points** (14 + US-17 + US-18 + US-14 + US-19 + US-20, priorisées par le PO ; première estimation, à ajuster après ce sprint)
+- Engagement : **44 points** (14 + US-17 + US-18 + US-14 + US-19 + US-20 + US-21, priorisées par le PO ; première estimation, à ajuster après ce sprint)
 
 **Critères d'acceptation US-17**
 - Page `/contact` accessible depuis le menu et le pied de page.
@@ -25,6 +25,7 @@
 | US-14 | Page `/logements` + logement mis en avant sur l'accueil — _ajoutée par le PO le 30/12_ | 5 | Review |
 | US-19 | Thème admin (couleurs, polices locales, navigation FR) + TECH-04 — _ajoutée par le PO le 30/12_ | 4 | Review |
 | US-20 | Référencement Google (meta, JSON-LD, sitemap, robots) — _ajoutée par le PO le 30/12_ | 5 | Review |
+| US-21 | Site bilingue FR / EN (URL /en, traductions, champs anglais dans l'admin, hreflang) — _ajoutée par le PO le 30/12_ | 8 | Review |
 | TECH-01 | Factories `Property` / `Booking` + premiers tests (prix, disponibilité) | 5 | To Do |
 | BUG-03 | Séjours consécutifs refusés à tort (`<=` → `<`) | 2 | To Do |
 | BUG-02 | Recalculer le prix côté serveur à la soumission | 2 | To Do |

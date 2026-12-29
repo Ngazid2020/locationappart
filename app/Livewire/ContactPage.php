@@ -5,6 +5,7 @@ namespace App\Livewire;
 use App\Mail\ContactMessageReceived;
 use App\Models\ContactMessage;
 use App\Models\Property;
+use App\Support\Localization;
 use App\Support\OwnerContact;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -60,15 +61,15 @@ class ContactPage extends Component
     protected function messages(): array
     {
         return [
-            'name.required' => 'Indiquez votre nom.',
-            'name.min' => 'Votre nom doit contenir au moins 2 caractères.',
-            'email.required' => 'Indiquez votre adresse email pour que nous puissions vous répondre.',
-            'email.email' => 'Cette adresse email n\'est pas valide.',
-            'phone.regex' => 'Ce numéro de téléphone n\'est pas valide.',
-            'subject.in' => 'Choisissez un sujet dans la liste.',
-            'message.required' => 'Écrivez votre message.',
-            'message.min' => 'Votre message doit contenir au moins 10 caractères.',
-            'message.max' => 'Votre message ne doit pas dépasser 3000 caractères.',
+            'name.required' => __('Indiquez votre nom.'),
+            'name.min' => __('Votre nom doit contenir au moins 2 caractères.'),
+            'email.required' => __('Indiquez votre adresse email pour que nous puissions vous répondre.'),
+            'email.email' => __('Cette adresse email n\'est pas valide.'),
+            'phone.regex' => __('Ce numéro de téléphone n\'est pas valide.'),
+            'subject.in' => __('Choisissez un sujet dans la liste.'),
+            'message.required' => __('Écrivez votre message.'),
+            'message.min' => __('Votre message doit contenir au moins 10 caractères.'),
+            'message.max' => __('Votre message ne doit pas dépasser 3000 caractères.'),
         ];
     }
 
@@ -87,7 +88,7 @@ class ContactPage extends Component
 
         if (RateLimiter::tooManyAttempts($key, self::MAX_ATTEMPTS)) {
             $minutes = (int) ceil(RateLimiter::availableIn($key) / 60);
-            $this->addError('message', "Vous avez envoyé plusieurs messages récemment. Réessayez dans {$minutes} minute(s).");
+            $this->addError('message', __('Vous avez envoyé plusieurs messages récemment. Réessayez dans :minutes minute(s).', ['minutes' => $minutes]));
 
             return;
         }
@@ -101,7 +102,9 @@ class ContactPage extends Component
 
         // Le message est enregistré : un échec d'envoi d'email ne doit pas bloquer le visiteur.
         try {
-            Mail::to(OwnerContact::load()->notificationEmail())->send(new ContactMessageReceived($contactMessage));
+            Mail::to(OwnerContact::load()->notificationEmail())
+                ->locale(Localization::DEFAULT) // le propriétaire reçoit toujours l'email en français
+                ->send(new ContactMessageReceived($contactMessage));
         } catch (\Throwable $e) {
             Log::error('Échec de l\'envoi de l\'email de contact', [
                 'contact_message_id' => $contactMessage->id,
@@ -125,8 +128,8 @@ class ContactPage extends Component
             'property' => Property::featuredOrFirst(),
             'owner' => OwnerContact::load(),
         ])->layout('components.layouts.app', [
-            'title' => 'Contact',
-            'description' => 'Une question sur un logement, vos dates ou votre séjour ? Contactez directement le propriétaire : réponse personnalisée sous 24 heures.',
+            'title' => __('Contact'),
+            'description' => __('Une question sur un logement, vos dates ou votre séjour ? Contactez directement le propriétaire : réponse personnalisée sous 24 heures.'),
         ]);
     }
 }
