@@ -37,7 +37,7 @@
                 <nav class="hidden md:flex space-x-8">
                     <a href="/" class="text-gray-600 hover:text-primary-700 font-medium transition-colors">Accueil</a>
                     <a href="/#about" class="text-gray-600 hover:text-primary-700 font-medium transition-colors">La Propriété</a>
-                    <a href="/#contact" class="text-gray-600 hover:text-primary-700 font-medium transition-colors">Contact</a>
+                    <a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'text-primary-700' : 'text-gray-600' }} hover:text-primary-700 font-medium transition-colors">Contact</a>
                 </nav>
 
                 <!-- CTA Header -->
@@ -59,6 +59,7 @@
     <footer class="bg-primary-900 text-primary-100 py-12 mt-20">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <p class="font-serif text-lg mb-2">VotreRésidence</p>
+            <p class="text-sm mb-4"><a href="{{ route('contact') }}" class="hover:text-white underline underline-offset-4">Nous contacter</a></p>
             <p class="text-sm opacity-70">&copy; {{ date('Y') }} Tous droits réservés.</p>
         </div>
     </footer>

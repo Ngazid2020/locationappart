@@ -115,4 +115,15 @@ return [
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Adresse du propriétaire
+    |--------------------------------------------------------------------------
+    |
+    | Destinataire des messages envoyés depuis la page Contact.
+    |
+    */
+
+    'owner_address' => env('MAIL_OWNER_ADDRESS', env('MAIL_FROM_ADDRESS', 'hello@example.com')),
+
 ];
