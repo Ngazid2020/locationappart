@@ -122,7 +122,7 @@ class ContactPage extends Component
     {
         return view('livewire.contact-page', [
             'subjects' => ContactMessage::SUBJECTS,
-            'property' => Property::active()->first(),
+            'property' => Property::featuredOrFirst(),
             'owner' => OwnerContact::load(),
         ])->layout('components.layouts.app', [
             'title' => 'Contact',

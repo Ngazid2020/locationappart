@@ -37,6 +37,7 @@
                 <nav class="hidden md:flex space-x-8">
                     <a href="/" class="text-gray-600 hover:text-primary-700 font-medium transition-colors">Accueil</a>
                     <a href="/#about" class="text-gray-600 hover:text-primary-700 font-medium transition-colors">La Propriété</a>
+                    <a href="{{ route('properties.index') }}" class="{{ request()->routeIs('properties.index') ? 'text-primary-700' : 'text-gray-600' }} hover:text-primary-700 font-medium transition-colors">Nos logements</a>
                     <a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'text-primary-700' : 'text-gray-600' }} hover:text-primary-700 font-medium transition-colors">Contact</a>
                 </nav>
 

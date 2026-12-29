@@ -235,6 +235,49 @@
     @endif
 
     {{-- ============================================
+         AUTRES LOGEMENTS
+    ============================================= --}}
+    @if ($otherProperties->isNotEmpty())
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
+                <div>
+                    <p class="text-accent-500 uppercase tracking-[0.3em] text-sm mb-3">Envie d'ailleurs ?</p>
+                    <h2 class="font-serif text-4xl font-bold text-primary-900">Nos autres logements</h2>
+                </div>
+                <a href="{{ route('properties.index') }}" class="text-primary-700 hover:text-primary-900 font-medium underline underline-offset-4">
+                    Voir tous les logements
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                @foreach ($otherProperties as $other)
+                    <a href="{{ route('property.show', $other->slug) }}" wire:key="other-{{ $other->id }}"
+                        class="group block bg-primary-50 rounded-2xl overflow-hidden border border-gray-200 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+                        <div class="aspect-[4/3] overflow-hidden bg-gray-100">
+                            @if ($other->main_image_url)
+                                <img src="{{ $other->main_image_url }}" alt="{{ $other->name }}" loading="lazy"
+                                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            @endif
+                        </div>
+                        <div class="p-6">
+                            @if ($other->city)
+                                <p class="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1">{{ $other->city }}</p>
+                            @endif
+                            <h3 class="font-serif text-xl font-bold text-primary-900 mb-2">{{ $other->name }}</h3>
+                            <p class="text-gray-600">
+                                <span class="font-semibold text-primary-900">{{ number_format($other->base_price, 0, ',', ' ') }} €</span> / nuit
+                                · {{ $other->max_guests }} pers.
+                            </p>
+                        </div>
+                    </a>
+                @endforeach
+            </div>
+        </div>
+    </section>
+    @endif
+
+    {{-- ============================================
          CTA FINAL
     ============================================= --}}
     <section class="py-24 bg-gradient-to-br from-primary-700 to-primary-900 text-white relative overflow-hidden">

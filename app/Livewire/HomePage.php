@@ -8,14 +8,18 @@ use Livewire\Component;
 class HomePage extends Component
 {
     public $property;
+
     public string $checkIn = '';
+
     public string $checkOut = '';
+
     public int $guests = 2;
+
     public array $galleryImages = [];
 
     public function mount(): void
     {
-        $this->property = Property::where('is_active', true)->first();
+        $this->property = Property::featuredOrFirst();
         if ($this->property) {
             $this->galleryImages = $this->property->getAllImages();
             $this->guests = min(2, $this->property->max_guests);
@@ -27,7 +31,7 @@ class HomePage extends Component
         $this->validateOnly($propertyName, [
             'checkIn' => 'required|date|after_or_equal:today',
             'checkOut' => 'required|date|after:checkIn',
-            'guests'  => 'required|integer|min:1|max:' . ($this->property?->max_guests ?? 10),
+            'guests' => 'required|integer|min:1|max:'.($this->property?->max_guests ?? 10),
         ]);
     }
 
@@ -36,24 +40,27 @@ class HomePage extends Component
         $validated = $this->validate([
             'checkIn' => 'required|date|after_or_equal:today',
             'checkOut' => 'required|date|after:checkIn',
-            'guests'  => 'required|integer|min:1|max:' . ($this->property->max_guests ?? 10),
+            'guests' => 'required|integer|min:1|max:'.($this->property->max_guests ?? 10),
         ]);
 
         // Redirection vers la page de détail avec les dates en paramètres
         $this->redirectRoute('property.show', [
-            'slug'    => $this->property->slug,
+            'slug' => $this->property->slug,
             'checkIn' => $validated['checkIn'],
             'checkOut' => $validated['checkOut'],
-            'guests'  => $validated['guests'],
+            'guests' => $validated['guests'],
         ]);
     }
 
     public function render()
     {
         return view('livewire.home-page', [
-            'galleryImages' => $this->galleryImages
+            'galleryImages' => $this->galleryImages,
+            'otherProperties' => $this->property
+                ? Property::active()->whereKeyNot($this->property->id)->ordered()->limit(3)->get()
+                : collect(),
         ])->layout('components.layouts.app', [
-            'title' => $this->property?->name ?? 'Accueil'
+            'title' => $this->property?->name ?? 'Accueil',
         ]);
     }
 }
