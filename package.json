@@ -4,6 +4,7 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
+        "build:server": "node --max-old-space-size=256 node_modules/vite/bin/vite.js build",
         "dev": "vite"
     },
     "devDependencies": {
