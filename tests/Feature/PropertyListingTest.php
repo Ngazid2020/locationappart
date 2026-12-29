@@ -42,7 +42,7 @@ class PropertyListingTest extends TestCase
     {
         $this->get('/logements')
             ->assertOk()
-            ->assertSee('Aucun logement n\'est disponible pour le moment.', false);
+            ->assertSee('Aucun logement n\'est disponible pour le moment.');
     }
 
     public function test_un_seul_logement_peut_etre_mis_en_avant(): void

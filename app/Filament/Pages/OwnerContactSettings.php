@@ -71,6 +71,11 @@ class OwnerContactSettings extends Page
                             ->label('Horaires de disponibilité')
                             ->placeholder('Ex. : du lundi au samedi, 9h – 19h')
                             ->maxLength(150),
+                        TextInput::make('availability_hours_en')
+                            ->label('Horaires de disponibilité (anglais)')
+                            ->placeholder('Ex.: Monday to Saturday, 9am – 7pm')
+                            ->helperText('Affiché sur la version anglaise du site.')
+                            ->maxLength(150),
                     ])->columns(2),
 
                 Section::make('Téléphones')

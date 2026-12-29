@@ -2,11 +2,15 @@
 
 namespace App\Livewire;
 
+use App\Livewire\Concerns\HasStayValidationMessages;
 use App\Models\Property;
+use App\Support\Localization;
 use Livewire\Component;
 
 class HomePage extends Component
 {
+    use HasStayValidationMessages;
+
     public $property;
 
     public string $checkIn = '';
@@ -44,7 +48,7 @@ class HomePage extends Component
         ]);
 
         // Redirection vers la page de détail avec les dates en paramètres
-        $this->redirectRoute('property.show', [
+        $this->redirectRoute(Localization::routeName('property.show'), [
             'slug' => $this->property->slug,
             'checkIn' => $validated['checkIn'],
             'checkOut' => $validated['checkOut'],
@@ -61,11 +65,13 @@ class HomePage extends Component
                 : collect(),
         ])->layout('components.layouts.app', [
             'title' => $this->property
-                ? $this->property->name.' – Location de vacances'.($this->property->city ? ' à '.$this->property->city : '')
+                ? ($this->property->city
+                    ? __(':name – Location de vacances à :city', ['name' => $this->property->localized('name'), 'city' => $this->property->city])
+                    : __(':name – Location de vacances', ['name' => $this->property->localized('name')]))
                 : null,
             'description' => $this->property?->seoDescription(),
             'image' => $this->property?->main_image_url,
-            'canonical' => url('/'),
+            'canonical' => localized_route('home'),
             'schema' => $this->property ? [$this->property->toStructuredData()] : [],
         ]);
     }

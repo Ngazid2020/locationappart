@@ -16,10 +16,10 @@ class PropertyIndex extends Component
         return view('livewire.property-index', [
             'properties' => $properties,
         ])->layout('components.layouts.app', [
-            'title' => 'Nos logements',
-            'description' => 'Découvrez nos '.$properties->count().' logements de vacances'
-                .($cities->isNotEmpty() ? ' à '.$cities->implode(', ') : '')
-                .' : photos, équipements, prix par nuit et réservation en direct auprès du propriétaire.',
+            'title' => __('Nos logements'),
+            'description' => $cities->isNotEmpty()
+                ? __('Découvrez nos :count logements de vacances à :cities : photos, équipements, prix par nuit et réservation en direct auprès du propriétaire.', ['count' => $properties->count(), 'cities' => $cities->implode(', ')])
+                : __('Découvrez nos :count logements de vacances : photos, équipements, prix par nuit et réservation en direct auprès du propriétaire.', ['count' => $properties->count()]),
             'image' => $properties->first()?->main_image_url,
             'schema' => [[
                 '@context' => 'https://schema.org',
@@ -27,8 +27,8 @@ class PropertyIndex extends Component
                 'itemListElement' => $properties->values()->map(fn (Property $property, int $index) => [
                     '@type' => 'ListItem',
                     'position' => $index + 1,
-                    'url' => route('property.show', $property->slug),
-                    'name' => $property->name,
+                    'url' => localized_route('property.show', $property->slug),
+                    'name' => $property->localized('name'),
                 ])->all(),
             ]],
         ]);

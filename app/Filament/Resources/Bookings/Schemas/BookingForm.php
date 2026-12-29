@@ -99,7 +99,7 @@ class BookingForm
                             }),
 
                         TextInput::make('guests')
-                            ->label('Nombre de voyageurs')
+                            ->label('Nombre de personnes')
                             ->numeric()
                             ->minValue(1)
                             ->required(),

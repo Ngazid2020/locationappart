@@ -11,6 +11,7 @@ use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Str;
 
 class PropertyForm
@@ -59,6 +60,28 @@ class PropertyForm
                             ->maxLength(5000)
                             ->columnSpanFull()
                             ->helperText('Description complète visible sur la page de détail'),
+                    ])->columns(2),
+
+                // Version anglaise
+                Section::make('Version anglaise')
+                    ->description('Textes affichés sur la version anglaise du site (/en). Laisser vide pour afficher le texte français.')
+                    ->icon(Heroicon::OutlinedLanguage)
+                    ->collapsible()
+                    ->schema([
+                        TextInput::make('name_en')
+                            ->label('Nom (anglais)')
+                            ->maxLength(255),
+
+                        Textarea::make('short_description_en')
+                            ->label('Description courte (anglais)')
+                            ->rows(2)
+                            ->maxLength(200),
+
+                        Textarea::make('description_en')
+                            ->label('Description détaillée (anglais)')
+                            ->rows(6)
+                            ->maxLength(5000)
+                            ->columnSpanFull(),
                     ])->columns(2),
 
                 // Capacité et pièces

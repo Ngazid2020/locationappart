@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\Localization;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -14,9 +15,12 @@ class Property extends Model
 
     protected $fillable = [
         'name',
+        'name_en',
         'slug',
         'short_description',
+        'short_description_en',
         'description',
+        'description_en',
         'base_price',
         'max_guests',
         'bedrooms',
@@ -103,6 +107,28 @@ class Property extends Model
             ->first();
     }
 
+    /** Champs traduisibles : la version anglaise est stockée dans {champ}_en. */
+    public const TRANSLATABLE = ['name', 'short_description', 'description'];
+
+    /**
+     * Valeur d'un champ dans la langue courante, avec repli sur le français
+     * quand la traduction n'est pas renseignée.
+     */
+    public function localized(string $field, ?string $locale = null): ?string
+    {
+        $locale ??= app()->getLocale();
+
+        if ($locale !== Localization::DEFAULT && in_array($field, self::TRANSLATABLE, true)) {
+            $translated = $this->getAttribute($field.'_'.$locale);
+
+            if (filled($translated)) {
+                return $translated;
+            }
+        }
+
+        return $this->getAttribute($field);
+    }
+
     /**
      * URL publique de l'image principale (fichier stocké ou URL externe).
      */
@@ -149,13 +175,15 @@ class Property extends Model
      */
     public function seoDescription(): string
     {
-        $text = $this->short_description ?: $this->description;
+        $text = $this->localized('short_description') ?: $this->localized('description');
 
         $facts = collect([
-            $this->city ? 'à '.$this->city : null,
-            $this->max_guests ? 'jusqu\'à '.$this->max_guests.' personnes' : null,
-            $this->bedrooms ? $this->bedrooms.' '.Str::plural('chambre', $this->bedrooms) : null,
-            'dès '.number_format((float) $this->base_price, 0, ',', ' ').' € / nuit',
+            $this->city ? __('à :city', ['city' => $this->city]) : null,
+            $this->max_guests ? __('jusqu\'à :count personnes', ['count' => $this->max_guests]) : null,
+            $this->bedrooms ? ($this->bedrooms > 1
+                ? __(':count chambres', ['count' => $this->bedrooms])
+                : __(':count chambre', ['count' => $this->bedrooms])) : null,
+            __('dès :price / nuit', ['price' => Localization::price($this->base_price)]),
         ])->filter()->implode(', ');
 
         $sentence = $text ? rtrim(strip_tags($text), '. ').'. ' : '';
@@ -176,9 +204,10 @@ class Property extends Model
         $data = [
             '@context' => 'https://schema.org',
             '@type' => 'VacationRental',
-            'name' => $this->name,
-            'description' => strip_tags($this->description ?: (string) $this->short_description),
-            'url' => route('property.show', $this->slug),
+            'name' => $this->localized('name'),
+            'description' => strip_tags($this->localized('description') ?: (string) $this->localized('short_description')),
+            'url' => localized_route('property.show', $this->slug),
+            'inLanguage' => app()->getLocale(),
             'image' => $images,
             'containsPlace' => [
                 '@type' => 'Accommodation',
@@ -186,11 +215,11 @@ class Property extends Model
                 'numberOfBedrooms' => (int) $this->bedrooms,
                 'numberOfBathroomsTotal' => (float) $this->bathrooms,
                 'amenityFeature' => collect($this->amenities ?? [])
-                    ->map(fn (string $amenity) => ['@type' => 'LocationFeatureSpecification', 'name' => $amenity, 'value' => true])
+                    ->map(fn (string $amenity) => ['@type' => 'LocationFeatureSpecification', 'name' => __($amenity), 'value' => true])
                     ->values()
                     ->all(),
             ],
-            'priceRange' => 'À partir de '.number_format((float) $this->base_price, 0, ',', ' ').' € / nuit',
+            'priceRange' => __('À partir de :price / nuit', ['price' => Localization::price($this->base_price)]),
         ];
 
         if ($this->address || $this->city) {

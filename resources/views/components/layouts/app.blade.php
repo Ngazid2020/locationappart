@@ -7,9 +7,12 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     @php
+        $locale = app()->getLocale();
+        $alternates = \App\Support\Localization::alternates();
+        $currentRoute = \App\Support\Localization::baseRouteName(request()->route()?->getName());
         $siteName = config('app.name');
-        $pageTitle = filled($title ?? null) && $title !== $siteName ? $title.' | '.$siteName : $siteName.' | '.config('seo.tagline');
-        $pageDescription = \Illuminate\Support\Str::limit(strip_tags($description ?? config('seo.description')), 160);
+        $pageTitle = filled($title ?? null) && $title !== $siteName ? $title.' | '.$siteName : $siteName.' | '.__(config('seo.tagline'));
+        $pageDescription = \Illuminate\Support\Str::limit(strip_tags($description ?? __(config('seo.description'))), 160);
         $pageImage = $image ?? null;
         $canonical = $canonical ?? url()->current();
         $structuredData = array_values(array_filter([
@@ -17,8 +20,8 @@
                 '@context' => 'https://schema.org',
                 '@type'    => 'WebSite',
                 'name'     => $siteName,
-                'url'      => url('/'),
-                'inLanguage' => 'fr',
+                'url'      => localized_route('home'),
+                'inLanguage' => $locale,
             ],
             ...($schema ?? []),
         ]));
@@ -30,10 +33,23 @@
     <meta name="robots" content="{{ $robots ?? 'index, follow, max-image-preview:large' }}">
     <link rel="canonical" href="{{ $canonical }}">
 
+    {{-- Versions linguistiques de la page (Google affiche la bonne langue à chacun) --}}
+    @foreach ($alternates as $altLocale => $altUrl)
+        <link rel="alternate" hreflang="{{ $altLocale }}" href="{{ $altUrl }}">
+    @endforeach
+    @if (isset($alternates[\App\Support\Localization::DEFAULT]))
+        <link rel="alternate" hreflang="x-default" href="{{ $alternates[\App\Support\Localization::DEFAULT] }}">
+    @endif
+
     {{-- Aperçu lors d'un partage (Facebook, WhatsApp, LinkedIn…) --}}
     <meta property="og:type" content="{{ $ogType ?? 'website' }}">
     <meta property="og:site_name" content="{{ $siteName }}">
-    <meta property="og:locale" content="fr_FR">
+    <meta property="og:locale" content="{{ \App\Support\Localization::OG_LOCALES[$locale] }}">
+    @foreach (array_keys($alternates) as $altLocale)
+        @if ($altLocale !== $locale)
+            <meta property="og:locale:alternate" content="{{ \App\Support\Localization::OG_LOCALES[$altLocale] }}">
+        @endif
+    @endforeach
     <meta property="og:title" content="{{ $pageTitle }}">
     <meta property="og:description" content="{{ $pageDescription }}">
     <meta property="og:url" content="{{ $canonical }}">
@@ -61,23 +77,35 @@
             <div class="flex justify-between items-center h-20">
                 <!-- Logo / Nom -->
                 <div class="flex-shrink-0 flex items-center">
-                    <a href="/" class="font-serif text-2xl font-bold text-primary-900 tracking-tight">
+                    <a href="{{ localized_route('home') }}" class="font-serif text-2xl font-bold text-primary-900 tracking-tight">
                         {{ config('app.name') }}
                     </a>
                 </div>
 
-                <!-- Navigation (À enrichir plus tard) -->
+                <!-- Navigation -->
                 <nav class="hidden md:flex space-x-8">
-                    <a href="/" class="text-gray-600 hover:text-primary-700 font-medium transition-colors">Accueil</a>
-                    <a href="/#about" class="text-gray-600 hover:text-primary-700 font-medium transition-colors">La Propriété</a>
-                    <a href="{{ route('properties.index') }}" class="{{ request()->routeIs('properties.index') ? 'text-primary-700' : 'text-gray-600' }} hover:text-primary-700 font-medium transition-colors">Nos logements</a>
-                    <a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'text-primary-700' : 'text-gray-600' }} hover:text-primary-700 font-medium transition-colors">Contact</a>
+                    <a href="{{ localized_route('home') }}" class="{{ $currentRoute === 'home' ? 'text-primary-700' : 'text-gray-600' }} hover:text-primary-700 font-medium transition-colors">{{ __('Accueil') }}</a>
+                    <a href="{{ localized_route('home') }}#about" class="text-gray-600 hover:text-primary-700 font-medium transition-colors">{{ __('La Propriété') }}</a>
+                    <a href="{{ localized_route('properties.index') }}" class="{{ $currentRoute === 'properties.index' ? 'text-primary-700' : 'text-gray-600' }} hover:text-primary-700 font-medium transition-colors">{{ __('Nos logements') }}</a>
+                    <a href="{{ localized_route('contact') }}" class="{{ $currentRoute === 'contact' ? 'text-primary-700' : 'text-gray-600' }} hover:text-primary-700 font-medium transition-colors">{{ __('Contact') }}</a>
                 </nav>
 
-                <!-- CTA Header -->
-                <div class="hidden md:flex">
-                    <a href="#booking" class="bg-primary-700 hover:bg-primary-900 text-white px-5 py-2.5 rounded-lg font-medium transition-all duration-200 shadow-soft">
-                        Réserver
+                <div class="flex items-center gap-4">
+                    <!-- Sélecteur de langue -->
+                    @if (count($alternates) > 1)
+                        <div class="flex items-center rounded-lg border border-gray-200 bg-white text-sm font-medium overflow-hidden" aria-label="{{ __('Langue') }}">
+                            @foreach ($alternates as $altLocale => $altUrl)
+                                <a href="{{ $altUrl }}" hreflang="{{ $altLocale }}" lang="{{ $altLocale }}"
+                                    title="{{ \App\Support\Localization::LOCALES[$altLocale] }}"
+                                    @if ($altLocale === $locale) aria-current="true" @endif
+                                    class="px-2.5 py-1.5 uppercase transition-colors {{ $altLocale === $locale ? 'bg-primary-700 text-white' : 'text-gray-600 hover:text-primary-700' }}">{{ $altLocale }}</a>
+                            @endforeach
+                        </div>
+                    @endif
+
+                    <!-- CTA Header -->
+                    <a href="{{ localized_route('properties.index') }}" class="hidden md:inline-flex bg-primary-700 hover:bg-primary-900 text-white px-5 py-2.5 rounded-lg font-medium transition-all duration-200 shadow-soft">
+                        {{ __('Réserver') }}
                     </a>
                 </div>
             </div>
@@ -93,8 +121,8 @@
     <footer class="bg-primary-900 text-primary-100 py-12 mt-20">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <p class="font-serif text-lg mb-2">{{ config('app.name') }}</p>
-            <p class="text-sm mb-4"><a href="{{ route('contact') }}" class="hover:text-white underline underline-offset-4">Nous contacter</a></p>
-            <p class="text-sm opacity-70">&copy; {{ date('Y') }} Tous droits réservés.</p>
+            <p class="text-sm mb-4"><a href="{{ localized_route('contact') }}" class="hover:text-white underline underline-offset-4">{{ __('Nous contacter') }}</a></p>
+            <p class="text-sm opacity-70">&copy; {{ date('Y') }} {{ __('Tous droits réservés.') }}</p>
         </div>
     </footer>
 
