@@ -6,18 +6,51 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ $title ?? 'Location de Prestige' }} | {{ config('app.name', 'Laravel') }}</title>
-    <!-- 1. Importation des polices Google Fonts (Ajouté ici) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    @php
+        $siteName = config('app.name');
+        $pageTitle = filled($title ?? null) && $title !== $siteName ? $title.' | '.$siteName : $siteName.' | '.config('seo.tagline');
+        $pageDescription = \Illuminate\Support\Str::limit(strip_tags($description ?? config('seo.description')), 160);
+        $pageImage = $image ?? null;
+        $canonical = $canonical ?? url()->current();
+        $structuredData = array_values(array_filter([
+            [
+                '@context' => 'https://schema.org',
+                '@type'    => 'WebSite',
+                'name'     => $siteName,
+                'url'      => url('/'),
+                'inLanguage' => 'fr',
+            ],
+            ...($schema ?? []),
+        ]));
+    @endphp
 
+    {{-- Référencement --}}
+    <title>{{ $pageTitle }}</title>
+    <meta name="description" content="{{ $pageDescription }}">
+    <meta name="robots" content="{{ $robots ?? 'index, follow, max-image-preview:large' }}">
+    <link rel="canonical" href="{{ $canonical }}">
 
-    <!-- Fonts & Styles -->
+    {{-- Aperçu lors d'un partage (Facebook, WhatsApp, LinkedIn…) --}}
+    <meta property="og:type" content="{{ $ogType ?? 'website' }}">
+    <meta property="og:site_name" content="{{ $siteName }}">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="{{ $pageTitle }}">
+    <meta property="og:description" content="{{ $pageDescription }}">
+    <meta property="og:url" content="{{ $canonical }}">
+    @if ($pageImage)
+        <meta property="og:image" content="{{ $pageImage }}">
+    @endif
+    <meta name="twitter:card" content="{{ $pageImage ? 'summary_large_image' : 'summary' }}">
+
+    @if (config('seo.google_site_verification'))
+        <meta name="google-site-verification" content="{{ config('seo.google_site_verification') }}">
+    @endif
+
+    {{-- Données structurées (comprises par Google) --}}
+    <script type="application/ld+json">{!! json_encode(count($structuredData) === 1 ? $structuredData[0] : $structuredData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
+
+    {{-- Styles et polices auto-hébergées (Alpine est fourni par Livewire) --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-
-    <!-- Alpine.js pour les interactions légères (ex: menu mobile) -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
 
 <body class="font-sans text-gray-800 bg-primary-50 antialiased">
@@ -29,7 +62,7 @@
                 <!-- Logo / Nom -->
                 <div class="flex-shrink-0 flex items-center">
                     <a href="/" class="font-serif text-2xl font-bold text-primary-900 tracking-tight">
-                        VotreRésidence
+                        {{ config('app.name') }}
                     </a>
                 </div>
 
@@ -59,7 +92,7 @@
     <!-- Footer Minimaliste -->
     <footer class="bg-primary-900 text-primary-100 py-12 mt-20">
         <div class="max-w-7xl mx-auto px-4 text-center">
-            <p class="font-serif text-lg mb-2">VotreRésidence</p>
+            <p class="font-serif text-lg mb-2">{{ config('app.name') }}</p>
             <p class="text-sm mb-4"><a href="{{ route('contact') }}" class="hover:text-white underline underline-offset-4">Nous contacter</a></p>
             <p class="text-sm opacity-70">&copy; {{ date('Y') }} Tous droits réservés.</p>
         </div>

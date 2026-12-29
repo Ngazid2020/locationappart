@@ -144,6 +144,74 @@ class Property extends Model
         return (float) $this->base_price * $nights;
     }
 
+    /**
+     * Description courte pour les moteurs de recherche (≈ 160 caractères).
+     */
+    public function seoDescription(): string
+    {
+        $text = $this->short_description ?: $this->description;
+
+        $facts = collect([
+            $this->city ? 'à '.$this->city : null,
+            $this->max_guests ? 'jusqu\'à '.$this->max_guests.' personnes' : null,
+            $this->bedrooms ? $this->bedrooms.' '.Str::plural('chambre', $this->bedrooms) : null,
+            'dès '.number_format((float) $this->base_price, 0, ',', ' ').' € / nuit',
+        ])->filter()->implode(', ');
+
+        $sentence = $text ? rtrim(strip_tags($text), '. ').'. ' : '';
+
+        return Str::limit($sentence.Str::ucfirst($facts).'.', 160);
+    }
+
+    /**
+     * Données structurées schema.org (JSON-LD) décrivant le logement.
+     */
+    public function toStructuredData(): array
+    {
+        $images = array_values(array_map(
+            fn (string $path) => str_starts_with($path, 'http') ? $path : asset('storage/'.$path),
+            $this->getAllImages(),
+        ));
+
+        $data = [
+            '@context' => 'https://schema.org',
+            '@type' => 'VacationRental',
+            'name' => $this->name,
+            'description' => strip_tags($this->description ?: (string) $this->short_description),
+            'url' => route('property.show', $this->slug),
+            'image' => $images,
+            'containsPlace' => [
+                '@type' => 'Accommodation',
+                'occupancy' => ['@type' => 'QuantitativeValue', 'maxValue' => (int) $this->max_guests],
+                'numberOfBedrooms' => (int) $this->bedrooms,
+                'numberOfBathroomsTotal' => (float) $this->bathrooms,
+                'amenityFeature' => collect($this->amenities ?? [])
+                    ->map(fn (string $amenity) => ['@type' => 'LocationFeatureSpecification', 'name' => $amenity, 'value' => true])
+                    ->values()
+                    ->all(),
+            ],
+            'priceRange' => 'À partir de '.number_format((float) $this->base_price, 0, ',', ' ').' € / nuit',
+        ];
+
+        if ($this->address || $this->city) {
+            $data['address'] = array_filter([
+                '@type' => 'PostalAddress',
+                'streetAddress' => $this->address,
+                'addressLocality' => $this->city,
+            ]);
+        }
+
+        if ($this->latitude && $this->longitude) {
+            $data['geo'] = [
+                '@type' => 'GeoCoordinates',
+                'latitude' => (float) $this->latitude,
+                'longitude' => (float) $this->longitude,
+            ];
+        }
+
+        return $data;
+    }
+
     public function bookings(): HasMany
     {
         return $this->hasMany(Booking::class);

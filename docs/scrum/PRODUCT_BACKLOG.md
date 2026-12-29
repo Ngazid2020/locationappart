@@ -59,6 +59,8 @@ Priorité : **P0** = bloquant / risque, **P1** = indispensable au MVP, **P2** = 
 | US-17 | En tant que **visiteur**, je veux **contacter le propriétaire via une page Contact** afin de poser une question avant de réserver. _(Sprint 1, en revue)_ | 5 |
 | US-18 | En tant que **propriétaire**, je veux **saisir mes coordonnées et mes numéros de téléphone dans l'admin** afin que les visiteurs puissent me joindre. _(Sprint 1, en revue)_ | 3 |
 | US-14 | En tant que **visiteur**, je veux **voir tous les logements** (page `/logements`) et en tant que **propriétaire** choisir celui **mis en avant sur l'accueil**. _(Sprint 1, en revue — option « logement vedette + liste » choisie par le PO le 30/12)_ | 5 |
+| US-19 | En tant que **propriétaire**, je veux une **administration aux couleurs du site** (palette vert / or, polices Inter + Playfair **hébergées localement**, menu organisé en français). _(Sprint 1, en revue)_ | 3 |
+| US-20 | En tant que **propriétaire**, je veux que **mon site soit bien référencé sur Google** (titres, descriptions, données structurées, sitemap, robots.txt, admin non indexée). _(Sprint 1, en revue)_ | 5 |
 | US-01 | En tant que **propriétaire**, je veux **être notifié par email** de chaque nouvelle demande afin d'y répondre vite. | 3 |
 | US-02 | En tant que **voyageur**, je veux **recevoir un email** d'accusé de réception, puis de confirmation ou de refus. | 5 |
 | US-03 | En tant que **propriétaire**, je veux **confirmer ou annuler une demande en un clic** dans la liste des réservations (les dates `confirmed_at` / `cancelled_at` sont remplies automatiquement). | 3 |
@@ -66,7 +68,7 @@ Priorité : **P0** = bloquant / risque, **P1** = indispensable au MVP, **P2** = 
 | US-05 | En tant que **voyageur**, je veux **voir les dates déjà réservées** dans un calendrier afin de ne pas choisir une période indisponible. | 8 |
 | TECH-02 | Statuts de réservation en `enum` PHP (`BookingStatus`) au lieu de chaînes répétées. | 2 |
 | TECH-03 | Intégration continue GitHub Actions : tests + Pint sur chaque push / PR. | 3 |
-| TECH-04 | Passer l'application en français (`APP_LOCALE=fr`, traductions des messages de validation). | 1 |
+| TECH-04 | Passer l'application en français (`APP_LOCALE=fr`). _(fait au Sprint 1 avec US-19)_ | 1 |
 | TECH-05 | Remplacer le README Laravel par défaut (installation, lancement, accès admin). | 1 |
 
 ### P2 — Valeur ajoutée

@@ -13,12 +13,23 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class BookingResource extends Resource
 {
     protected static ?string $model = Booking::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCalendarDays;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Réservations';
+
+    protected static ?int $navigationSort = 1;
+
+    protected static ?string $modelLabel = 'réservation';
+
+    protected static ?string $pluralModelLabel = 'réservations';
+
+    protected static ?string $navigationLabel = 'Réservations';
 
     public static function form(Schema $schema): Schema
     {

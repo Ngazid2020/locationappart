@@ -49,11 +49,11 @@ class BookingsTable
                     ->colors([
                         'warning' => 'pending',
                         'success' => 'confirmed',
-                        'danger'  => 'cancelled',
+                        'danger' => 'cancelled',
                         'primary' => 'completed',
                     ])
-                    ->formatStateUsing(fn(string $state): string => match ($state) {
-                        'pending'   => 'En attente',
+                    ->formatStateUsing(fn (string $state): string => match ($state) {
+                        'pending' => 'En attente',
                         'confirmed' => 'Confirmée',
                         'cancelled' => 'Annulée',
                         'completed' => 'Terminée',
@@ -68,7 +68,7 @@ class BookingsTable
             ->filters([
                 SelectFilter::make('status')
                     ->options([
-                        'pending'   => 'En attente',
+                        'pending' => 'En attente',
                         'confirmed' => 'Confirmée',
                         'cancelled' => 'Annulée',
                         'completed' => 'Terminée',
@@ -76,7 +76,7 @@ class BookingsTable
 
                 SelectFilter::make('property_id')
                     ->label('Propriété')
-                    ->options(fn() => Property::active()->pluck('name', 'id')),
+                    ->options(fn () => Property::active()->pluck('name', 'id')),
             ])
             ->actions([
                 EditAction::make(),
@@ -85,16 +85,16 @@ class BookingsTable
                     ->icon('heroicon-o-check-circle')
                     ->color('success')
                     ->requiresConfirmation()
-                    ->action(fn($record) => $record->confirm())
-                    ->visible(fn($record) => $record->isPending()),
+                    ->action(fn ($record) => $record->confirm())
+                    ->visible(fn ($record) => $record->isPending()),
 
                 Action::make('cancel')
                     ->label('Annuler')
                     ->icon('heroicon-o-x-circle')
                     ->color('danger')
                     ->requiresConfirmation()
-                    ->action(fn($record) => $record->cancel())
-                    ->visible(fn($record) => $record->isPending() || $record->isConfirmed()),
+                    ->action(fn ($record) => $record->cancel())
+                    ->visible(fn ($record) => $record->isPending() || $record->isConfirmed()),
             ])
             ->defaultSort('check_in', 'asc');
     }

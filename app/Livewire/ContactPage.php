@@ -126,6 +126,7 @@ class ContactPage extends Component
             'owner' => OwnerContact::load(),
         ])->layout('components.layouts.app', [
             'title' => 'Contact',
+            'description' => 'Une question sur un logement, vos dates ou votre séjour ? Contactez directement le propriétaire : réponse personnalisée sous 24 heures.',
         ]);
     }
 }

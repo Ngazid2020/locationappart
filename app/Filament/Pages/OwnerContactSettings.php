@@ -19,6 +19,7 @@ use Filament\Schemas\Components\Form;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use UnitEnum;
 
 /**
  * @property-read Schema $form
@@ -26,6 +27,8 @@ use Filament\Support\Icons\Heroicon;
 class OwnerContactSettings extends Page
 {
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedIdentification;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Paramètres';
 
     protected static ?string $navigationLabel = 'Coordonnées';
 

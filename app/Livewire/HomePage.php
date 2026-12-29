@@ -60,7 +60,13 @@ class HomePage extends Component
                 ? Property::active()->whereKeyNot($this->property->id)->ordered()->limit(3)->get()
                 : collect(),
         ])->layout('components.layouts.app', [
-            'title' => $this->property?->name ?? 'Accueil',
+            'title' => $this->property
+                ? $this->property->name.' – Location de vacances'.($this->property->city ? ' à '.$this->property->city : '')
+                : null,
+            'description' => $this->property?->seoDescription(),
+            'image' => $this->property?->main_image_url,
+            'canonical' => url('/'),
+            'schema' => $this->property ? [$this->property->toStructuredData()] : [],
         ]);
     }
 }
