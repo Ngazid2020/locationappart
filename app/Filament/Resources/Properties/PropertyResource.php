@@ -13,12 +13,21 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class PropertyResource extends Resource
 {
     protected static ?string $model = Property::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedHomeModern;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Logements';
+
+    protected static ?string $modelLabel = 'logement';
+
+    protected static ?string $pluralModelLabel = 'logements';
+
+    protected static ?string $navigationLabel = 'Logements';
 
     public static function form(Schema $schema): Schema
     {

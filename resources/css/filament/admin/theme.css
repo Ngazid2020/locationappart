@@ -1,0 +1,99 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+/* Polices auto-hébergées : servies depuis public/build, aucun appel à un service externe. */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/playfair-display';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+@theme {
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Playfair Display Variable', ui-serif, Georgia, serif;
+}
+
+/* ------------------------------------------------------------------
+   Identité : titres en serif, comme sur le site public
+------------------------------------------------------------------- */
+.fi-header-heading,
+.fi-simple-header-heading,
+.fi-logo {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+}
+
+.fi-logo {
+    font-weight: 700;
+}
+
+.fi-section-header-heading,
+.fi-modal-heading {
+    letter-spacing: -0.005em;
+}
+
+/* Chiffres alignés dans les tableaux (prix, dates) */
+.fi-ta-text,
+.fi-wi-stats-overview-stat-value {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------
+   Barre latérale vert profond (mode clair)
+------------------------------------------------------------------- */
+:root:not(.dark) .fi-sidebar {
+    background-color: #1a2622;
+}
+
+:root:not(.dark) .fi-sidebar .fi-sidebar-header {
+    background-color: #1a2622;
+    border-color: rgb(255 255 255 / 0.08);
+    box-shadow: none;
+}
+
+:root:not(.dark) .fi-sidebar .fi-logo {
+    color: #f4f7f6;
+}
+
+:root:not(.dark) .fi-sidebar .fi-sidebar-group-label,
+:root:not(.dark) .fi-sidebar .fi-sidebar-group-btn .fi-icon {
+    color: rgb(244 247 246 / 0.55);
+}
+
+:root:not(.dark) .fi-sidebar .fi-sidebar-item-btn {
+    color: rgb(244 247 246 / 0.82);
+}
+
+:root:not(.dark) .fi-sidebar .fi-sidebar-item-btn .fi-sidebar-item-icon {
+    color: rgb(244 247 246 / 0.6);
+}
+
+:root:not(.dark) .fi-sidebar .fi-sidebar-item-btn:hover,
+:root:not(.dark) .fi-sidebar .fi-sidebar-item-btn:focus-visible {
+    background-color: rgb(255 255 255 / 0.07);
+}
+
+:root:not(.dark) .fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background-color: rgb(200 169 126 / 0.16);
+}
+
+:root:not(.dark) .fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn,
+:root:not(.dark) .fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-label,
+:root:not(.dark) .fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-icon {
+    color: #e2cba8;
+}
+
+:root:not(.dark) .fi-sidebar .fi-sidebar-item-label {
+    color: inherit;
+}
+
+/* Fond de page légèrement teinté, cartes blanches */
+:root:not(.dark) .fi-body {
+    background-color: #f6f7f5;
+}
+
+/* Page de connexion */
+.fi-simple-layout {
+    background:
+        radial-gradient(circle at 15% 20%, rgb(200 169 126 / 0.18), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgb(61 85 76 / 0.18), transparent 45%);
+}

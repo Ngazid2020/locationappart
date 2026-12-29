@@ -53,7 +53,7 @@ class BookingForm
                                         $checkIn = $get('check_in');
                                         $checkOut = $get('check_out');
                                         $guests = $get('guests') ?? 1;
-                                        
+
                                         if ($checkIn && $checkOut) {
                                             $total = $property->calculateTotalPrice($checkIn, $checkOut);
                                             $set('total_price', $total);
@@ -70,7 +70,7 @@ class BookingForm
                             ->afterStateUpdated(function ($state, callable $set, callable $get) {
                                 $propertyId = $get('property_id');
                                 $checkOut = $get('check_out');
-                                
+
                                 if ($propertyId && $state && $checkOut) {
                                     $property = Property::find($propertyId);
                                     if ($property) {
@@ -88,7 +88,7 @@ class BookingForm
                             ->afterStateUpdated(function ($state, callable $set, callable $get) {
                                 $propertyId = $get('property_id');
                                 $checkIn = $get('check_in');
-                                
+
                                 if ($propertyId && $state && $checkIn) {
                                     $property = Property::find($propertyId);
                                     if ($property) {
@@ -119,7 +119,7 @@ class BookingForm
                         ToggleButtons::make('status')
                             ->label('Statut')
                             ->options([
-                                'pending'   => 'En attente',
+                                'pending' => 'En attente',
                                 'confirmed' => 'Confirmée',
                                 'cancelled' => 'Annulée',
                                 'completed' => 'Terminée',

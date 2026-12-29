@@ -4,7 +4,6 @@ namespace App\Filament\Resources\Properties\Schemas;
 
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
-use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -39,8 +38,7 @@ class PropertyForm
                             ->maxLength(255)
                             ->live(onBlur: true)
                             ->afterStateUpdated(
-                                fn (Set $set, ?string $state) =>
-                                $set('slug', Str::slug($state))
+                                fn (Set $set, ?string $state) => $set('slug', Str::slug($state))
                             ),
 
                         TextInput::make('slug')
@@ -168,7 +166,12 @@ class PropertyForm
                             ->label('Propriété active')
                             ->default(true)
                             ->helperText('Décochez pour masquer la propriété du site public'),
-                    ])->columns(1),
+
+                        Toggle::make('is_featured')
+                            ->label('Mettre en avant sur la page d\'accueil')
+                            ->default(false)
+                            ->helperText('Un seul logement peut être mis en avant : activer cette option la retire des autres.'),
+                    ])->columns(2),
             ]);
     }
 }
