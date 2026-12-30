@@ -31,7 +31,7 @@ Priorité : **P0** = bloquant / risque, **P1** = indispensable au MVP, **P2** = 
 |---|---|---|---|
 | BUG-01 | Le formulaire de réservation ne recueille pas les coordonnées du voyageur | 3 | `PropertyShow::requestBooking()` enregistre `'Client'` / `client@email.com` en dur : le propriétaire ne peut pas recontacter le voyageur. |
 | BUG-02 | Le prix total peut être falsifié côté client | 2 | `$totalPrice` est une propriété publique Livewire, modifiable par le navigateur, puis enregistrée telle quelle. Il faut la recalculer côté serveur au moment de créer la réservation. |
-| BUG-03 | Deux séjours consécutifs sont refusés à tort | 2 | `isAvailable()` utilise `check_in <= checkOut` : un départ le 10 bloque une arrivée le 10. Il faut une comparaison stricte `<`. |
+| ~~BUG-03~~ | ~~Deux séjours consécutifs sont refusés à tort~~ — _abandonné le 30/12 : le PO autorise plusieurs réservations sur les mêmes dates (US-23)_ | 0 | `isAvailable()` utilise `check_in <= checkOut` : un départ le 10 bloque une arrivée le 10. Il faut une comparaison stricte `<`. |
 | BUG-04 | L'admin est inaccessible en production | 2 | `User` n'implémente pas `FilamentUser::canAccessPanel()`. Hors environnement `local`, Filament refuse l'accès à tout le monde. |
 | TECH-01 | Aucun test automatisé | 5 | Seuls les `ExampleTest` existent. Il faut des factories (`Property`, `Booking`) et des tests sur le prix, la disponibilité et la demande de réservation. |
 
@@ -44,7 +44,7 @@ Priorité : **P0** = bloquant / risque, **P1** = indispensable au MVP, **P2** = 
 - `total_price` enregistré = `base_price × nuits`, calculé au moment de la soumission, quelle que soit la valeur envoyée par le client.
 - Un test prouve qu'un `totalPrice` modifié est ignoré.
 
-**Critères d'acceptation BUG-03**
+**Critères d'acceptation BUG-03** _(abandonné, conservé pour l'historique)_
 - Réservation existante 05→10 : une demande 10→12 est acceptée, une demande 09→12 est refusée.
 - Même règle appliquée dans l'admin.
 
@@ -62,10 +62,11 @@ Priorité : **P0** = bloquant / risque, **P1** = indispensable au MVP, **P2** = 
 | US-19 | En tant que **propriétaire**, je veux une **administration aux couleurs du site** (palette vert / or, polices Inter + Playfair **hébergées localement**, menu organisé en français). _(Sprint 1, en revue)_ | 3 |
 | US-20 | En tant que **propriétaire**, je veux que **mon site soit bien référencé sur Google** (titres, descriptions, données structurées, sitemap, robots.txt, admin non indexée). _(Sprint 1, en revue)_ | 5 |
 | US-21 | En tant que **visiteur anglophone**, je veux **le site en anglais** (`/en`), avec les contenus des logements traduits depuis l'admin, afin de réserver dans ma langue. _(Sprint 1, en revue — remplace US-16)_ | 8 |
+| US-23 | En tant que **visiteur**, je veux **pouvoir demander une réservation même si d'autres personnes ont demandé les mêmes dates** ; le propriétaire choisit laquelle confirmer. _(Sprint 1, en revue)_ | 2 |
 | US-01 | En tant que **propriétaire**, je veux **être notifié par email** de chaque nouvelle demande afin d'y répondre vite. | 3 |
 | US-02 | En tant que **voyageur**, je veux **recevoir un email** d'accusé de réception, puis de confirmation ou de refus. | 5 |
 | US-03 | En tant que **propriétaire**, je veux **confirmer ou annuler une demande en un clic** dans la liste des réservations (les dates `confirmed_at` / `cancelled_at` sont remplies automatiquement). | 3 |
-| US-04 | En tant que **propriétaire**, je veux que l'admin **m'empêche de créer une réservation qui chevauche** une réservation existante. | 2 |
+| ~~US-04~~ | ~~En tant que **propriétaire**, je veux que l'admin **m'empêche de créer une réservation qui chevauche** une réservation existante.~~ — _abandonné le 30/12 (US-23)_ | 0 |
 | US-05 | En tant que **voyageur**, je veux **voir les dates déjà réservées** dans un calendrier afin de ne pas choisir une période indisponible. | 8 |
 | TECH-02 | Statuts de réservation en `enum` PHP (`BookingStatus`) au lieu de chaînes répétées. | 2 |
 | TECH-03 | Intégration continue GitHub Actions : tests + Pint sur chaque push / PR. | 3 |
@@ -82,7 +83,7 @@ Priorité : **P0** = bloquant / risque, **P1** = indispensable au MVP, **P2** = 
 | US-09 | En tant que **propriétaire**, je veux définir une **durée minimale de séjour**. | 2 |
 | US-10 | En tant que **voyageur**, je veux voir **l'emplacement sur une carte** (latitude / longitude déjà saisies). | 3 |
 | US-11 | En tant que **propriétaire**, je veux que **le slug ne change pas** quand je renomme le logement afin de ne pas casser les liens partagés. | 1 |
-| TECH-06 | Protéger contre la double réservation simultanée (transaction + verrou lors de la création). | 3 |
+| ~~TECH-06~~ | ~~Protéger contre la double réservation simultanée (transaction + verrou lors de la création).~~ — _abandonné le 30/12 (US-23)_ | 0 |
 | TECH-07 | Préparer le déploiement (base de production, `storage:link`, file d'attente pour les emails, sauvegardes). | 5 |
 
 ### P3 — Plus tard / à arbitrer par le PO

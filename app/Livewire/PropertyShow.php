@@ -25,10 +25,6 @@ class PropertyShow extends Component
 
     public array $galleryImages = [];
 
-    public bool $isAvailable = true;
-
-    public string $availabilityMessage = '';
-
     public function mount(string $slug): void
     {
         $this->property = Property::where('slug', $slug)->where('is_active', true)->firstOrFail();
@@ -65,7 +61,9 @@ class PropertyShow extends Component
     }
 
     /**
-     * Méthode centralisée pour calculer les nuits, le prix et la disponibilité
+     * Calcule le nombre de nuits et le prix du séjour.
+     * Aucune vérification de disponibilité : plusieurs demandes peuvent
+     * porter sur les mêmes dates, le propriétaire choisit laquelle confirmer.
      */
     private function calculatePricing(): void
     {
@@ -78,11 +76,6 @@ class PropertyShow extends Component
 
             // Calcul du prix
             $this->totalPrice = $this->property->calculateTotalPrice($this->checkIn, $this->checkOut);
-
-            // Vérification de la disponibilité
-            $this->isAvailable = $this->property->isAvailable($this->checkIn, $this->checkOut);
-            $this->availabilityMessage = $this->isAvailable ? '' : __('Désolé, cette période n\'est plus disponible.');
-
         } catch (\Exception $e) {
             $this->totalPrice = 0;
             $this->nights = 0;
@@ -97,12 +90,8 @@ class PropertyShow extends Component
             'guests' => 'required|integer|min:1|max:'.$this->property->max_guests,
         ]);
 
-        if (! $this->property->isAvailable($this->checkIn, $this->checkOut)) {
-            $this->addError('checkIn', __('Cette période n\'est malheureusement plus disponible.'));
-
-            return;
-        }
-
+        // Plusieurs personnes peuvent demander les mêmes dates :
+        // la demande est toujours enregistrée « en attente ».
         $booking = $this->property->bookings()->create([
             'guest_name' => auth()->user()?->name ?? 'Client',
             'guest_email' => auth()->user()?->email ?? 'client@email.com',

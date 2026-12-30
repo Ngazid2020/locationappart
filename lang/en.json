@@ -27,9 +27,8 @@
     "Ce logement accueille au maximum :max personnes.": "This property sleeps up to :max guests.",
     "Ce numéro de téléphone n'est pas valide.": "This phone number is not valid.",
     "Ce que propose ce logement": "What this place offers",
+    "Ceci est une demande de réservation : le propriétaire vous confirmera la disponibilité.": "This is a booking request: the owner will confirm availability.",
     "Cette adresse email n'est pas valide.": "This email address is not valid.",
-    "Cette période est disponible": "These dates are available",
-    "Cette période n'est malheureusement plus disponible.": "Unfortunately, these dates are no longer available.",
     "Chambres": "Bedrooms",
     "Choisissez un sujet dans la liste.": "Please choose a subject from the list.",
     "Choisissez une date d'arrivée.": "Please choose a check-in date.",
@@ -49,7 +48,6 @@
     "Découvrir la propriété": "Discover the property",
     "Délai de réponse": "Response time",
     "Départ": "Check-out",
-    "Désolé, cette période n'est plus disponible.": "Sorry, these dates are no longer available.",
     "Email": "Email",
     "Emplacement": "Location",
     "Envie d'ailleurs ?": "Looking for something else?",
@@ -124,19 +122,15 @@
     "Écrivez-nous": "Write to us",
     "à :city": "in :city",
     "à partir de / nuit": "from / night",
-
     "Question sur les disponibilités": "Availability question",
     "Réservation en cours": "Existing booking",
     "Informations sur le logement": "Property information",
     "Autre demande": "Other request",
-
     "Mobile": "Mobile",
     "Fixe": "Landline",
     "WhatsApp": "WhatsApp",
-
     "Location de vacances en direct": "Holiday rentals direct from the owner",
     "Réservez votre location de vacances en direct auprès du propriétaire : logements soigneusement équipés, disponibilités en temps réel et réponse rapide.": "Book your holiday rental directly with the owner: carefully equipped properties, real-time availability and a fast reply.",
-
     "Piscine privée": "Private pool",
     "Piscine chauffée": "Heated pool",
     "Jacuzzi": "Hot tub",
