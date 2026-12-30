@@ -5,7 +5,9 @@ namespace Tests\Feature;
 use App\Livewire\ContactPage;
 use App\Mail\ContactMessageReceived;
 use App\Models\ContactMessage;
+use App\Models\Setting;
 use App\Models\User;
+use App\Support\OwnerContact;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
@@ -143,6 +145,39 @@ class ContactPageTest extends TestCase
         Livewire::withQueryParams(['subject' => 'nimporte-quoi'])
             ->test(ContactPage::class)
             ->assertSet('subject', 'availability');
+    }
+
+    public function test_le_lien_repondre_ouvre_gmail_pre_rempli(): void
+    {
+        $message = ContactMessage::factory()->create([
+            'name' => 'Marie Dupont',
+            'email' => 'marie@example.com',
+            'subject' => 'booking',
+            'message' => "Bonjour,\nest-ce libre en août ?",
+        ]);
+
+        $url = $message->gmailReplyUrl();
+        parse_str(parse_url($url, PHP_URL_QUERY), $query);
+
+        $this->assertStringStartsWith('https://mail.google.com/mail/?', $url);
+        $this->assertSame('cm', $query['view']);
+        $this->assertSame('marie@example.com', $query['to']);
+        $this->assertSame('Re : Réservation en cours', $query['su']);
+        $this->assertStringContainsString('Bonjour Marie Dupont,', $query['body']);
+        $this->assertStringContainsString("> Bonjour,\n> est-ce libre en août ?", $query['body']);
+    }
+
+    public function test_gmail_s_ouvre_sur_le_compte_du_proprietaire_s_il_est_gmail(): void
+    {
+        $message = ContactMessage::factory()->create();
+
+        Setting::setValue(OwnerContact::SETTING_KEY, ['email' => 'proprio@gmail.com']);
+        parse_str(parse_url($message->gmailReplyUrl(), PHP_URL_QUERY), $query);
+        $this->assertSame('proprio@gmail.com', $query['authuser']);
+
+        Setting::setValue(OwnerContact::SETTING_KEY, ['email' => 'proprio@outlook.fr']);
+        parse_str(parse_url($message->gmailReplyUrl(), PHP_URL_QUERY), $query);
+        $this->assertArrayNotHasKey('authuser', $query);
     }
 
     public function test_un_message_peut_etre_marque_comme_lu(): void
