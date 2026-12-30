@@ -159,15 +159,9 @@
                         @endif
 
                         @if ($checkIn && $checkOut)
-                        @if (!$isAvailable)
-                        <div class="p-4 bg-red-50 border border-red-200 rounded-lg mb-4">
-                            <p class="text-red-700 font-medium">{{ $availabilityMessage }}</p>
+                        <div class="p-4 bg-primary-50 border border-primary-100 rounded-lg mb-4">
+                            <p class="text-primary-900 text-sm">{{ __('Ceci est une demande de réservation : le propriétaire vous confirmera la disponibilité.') }}</p>
                         </div>
-                        @else
-                        <div class="p-4 bg-green-50 border border-green-200 rounded-lg mb-4">
-                            <p class="text-green-700 font-medium">✓ {{ __('Cette période est disponible') }}</p>
-                        </div>
-                        @endif
                         @endif
 
                         <button type="submit"

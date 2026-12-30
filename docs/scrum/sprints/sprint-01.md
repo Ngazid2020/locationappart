@@ -26,13 +26,14 @@
 | US-19 | Thème admin (couleurs, polices locales, navigation FR) + TECH-04 — _ajoutée par le PO le 30/12_ | 4 | Review |
 | US-20 | Référencement Google (meta, JSON-LD, sitemap, robots) — _ajoutée par le PO le 30/12_ | 5 | Review |
 | US-21 | Site bilingue FR / EN (URL /en, traductions, champs anglais dans l'admin, hreflang) — _ajoutée par le PO le 30/12_ | 8 | Review |
+| US-23 | Réservations multiples sur les mêmes dates (plus de blocage) — _décision du PO le 30/12_ | 2 | Review |
 | TECH-01 | Factories `Property` / `Booking` + premiers tests (prix, disponibilité) | 5 | To Do |
-| BUG-03 | Séjours consécutifs refusés à tort (`<=` → `<`) | 2 | To Do |
+| ~~BUG-03~~ | ~~Séjours consécutifs refusés à tort~~ — abandonné (US-23) | 0 | Abandonné |
 | BUG-02 | Recalculer le prix côté serveur à la soumission | 2 | To Do |
 | BUG-01 | Formulaire : nom, email, téléphone, message du voyageur | 3 | To Do |
 | BUG-04 | `canAccessPanel()` + création du premier admin | 2 | To Do |
 
-Ordre conseillé : TECH-01 d'abord, car les tests protègent les corrections suivantes. Ensuite BUG-03, BUG-02, BUG-01, BUG-04.
+Ordre conseillé : TECH-01 d'abord, car les tests protègent les corrections suivantes. Ensuite BUG-02, BUG-01, BUG-04.
 
 **Si du temps reste :** TECH-04 (locale FR, 1 pt), TECH-05 (README, 1 pt).
 
