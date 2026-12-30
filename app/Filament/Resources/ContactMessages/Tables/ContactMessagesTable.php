@@ -65,9 +65,10 @@ class ContactMessagesTable
                 ViewAction::make(),
                 Action::make('reply')
                     ->label('Répondre')
+                    ->tooltip('Répondre dans Gmail')
                     ->icon(Heroicon::OutlinedPaperAirplane)
-                    ->url(fn (ContactMessage $record): string => 'mailto:'.$record->email
-                        .'?subject='.rawurlencode('Re : '.$record->subject_label)),
+                    ->url(fn (ContactMessage $record): string => $record->gmailReplyUrl())
+                    ->openUrlInNewTab(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
